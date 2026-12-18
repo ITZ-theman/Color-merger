@@ -43,92 +43,6 @@ h3 {
   margin: 12px 0;
 }
 
-.subtitle {
-  color: #888;
-  margin: 10px 0 25px;
-  font-size: 14px;
-}
-
-.mix-area {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 50px;
-  margin: 25px 0;
-}
-
-.color-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.color-box input {
-  width: 85px;
-  height: 85px;
-  cursor: pointer;
-  border: none;
-  background: none;
-}
-
-.plus {
-  font-size: 35px;
-  color: #888;
-}
-
-.slider-area {
-  margin: 25px 0;
-}
-
-input[type="range"] {
-  width: 100%;
-  margin: 15px 0;
-  accent-color: #7048e8;
-  cursor: pointer;
-}
-
-.result {
-  height: 120px;
-  border-radius: 15px;
-  margin: 15px 0;
-  background: purple;
-}
-
-#resultHex {
-  font-size: 25px;
-}
-
-#resultRGB {
-  color: #888;
-  margin: 10px 0 20px;
-}
-
-button {
-  border: none;
-  padding: 13px 20px;
-  margin: 5px;
-  border-radius: 10px;
-  background: #7048e8;
-  color: white;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-button:hover {
-  transform: translateY(-2px);
-  background: #5530c5;
-}
-
-#randomBtn {
-  background: #222;
-}
-
-hr {
-  border: none;
-  border-top: 1px solid #ddd;
-  margin: 35px 0;
-}
 
 /* COLOR PALETTE */
 
@@ -227,42 +141,7 @@ hr {
   </head>
   <body>
     <div class="container">
-      <h1>🎨 Color Playground</h1>
-      <p class="subtitle">Choose, drag, mix and create colors!</p>
 
-      <h2>Color Mixer</h2>
-
-      <div class="mix-area">
-        <div class="color-box">
-          <h3>Color 1</h3>
-          <input type="color" id="color1" value="#ff0000" />
-          <p id="hex1">#FF0000</p>
-        </div>
-
-        <span class="plus">+</span>
-
-        <div class="color-box">
-          <h3>Color 2</h3>
-          <input type="color" id="color2" value="#0000ff" />
-          <p id="hex2">#0000FF</p>
-        </div>
-      </div>
-
-      <div class="slider-area">
-        <label>Color 1 Amount</label>
-        <input type="range" id="amount" min="0" max="100" value="50" />
-        <p><span id="percentage">50</span>% Color 1</p>
-      </div>
-
-      <h3>Mixed Result</h3>
-      <div class="result" id="result"></div>
-      <h3 id="resultHex">#800080</h3>
-      <p id="resultRGB">RGB: 128, 0, 128</p>
-
-      <button id="copyBtn">Copy HEX</button>
-      <button id="randomBtn">Random Colors</button>
-
-      <hr />
 
       <h2>🌈 Choose Your Colors</h2>
       <p class="subtitle">Hold a color and drag it into the playground!</p>
