@@ -1,0 +1,336 @@
+// new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//         resolve({ name: "Michael jackson", music: ["Billie Jean", "Thriller", "Just beat it", "They do'nt care about us", ""] });
+//     }, 2000);
+// }).then((value) => {
+//     console.log(value);
+// }).finally(() => {
+//     setTimeout(() => {
+//         console.log("Vanihoyat Micheal Jacksonning Qo'shiqi chiqdi!")
+//     }, 1000);
+// });
+// new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//         reject("Uzur Qo'shiq yuklanayotganda virus chiqib qoldi");
+//     }, 5000);
+// }).catch((error) => {
+//     console.warn(error);
+// }).finally(() => {
+//     setTimeout(() => {
+//         console.log("Yo'qqqqqqqq");
+//     }, 1000);
+// });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const tableBody = document.getElementById("tableBody");
+const Table = document.getElementById("Table");
+const div = document.getElementById("div");
+const Name = document.getElementById("Name");
+const Email = document.getElementById("Email");
+const Id = document.getElementById("Id");
+function ShowUsersOnTable() {
+    fetch("https://jsonplaceholder.typicode.com/users")
+        .then((response) => {
+            return response.json()
+        }).then((response) => {
+            tableBody.innerHTML = "";
+            response.forEach((item) => {
+                tableBody.innerHTML += `<tr>
+                <td>${item.name}</td>
+                <td>${item.email}</td>
+                <td>${item.id}</td>
+            </tr>`
+                Name.innerHTML = `Name`;
+                Email.innerHTML = `Email`;
+                Id.innerHTML = `ID`;
+            });
+            console.log(response);
+
+        })
+}
+function ShowPostsOnTable() {
+    fetch("https://jsonplaceholder.typicode.com/posts")
+        .then((response) => {
+            return response.json()
+        }).then((response) => {
+            tableBody.innerHTML = "";
+            response.forEach((item) => {
+                tableBody.innerHTML += `<tr>
+                <td>${item.title}</td>
+                <td>${item.body}</td>
+                <td>${item.id}</td>
+            </tr>`
+                Name.innerHTML = `Title`;
+                Email.innerHTML = `Body`;
+                Id.innerHTML = `ID`;
+            });
+            console.log(response);
+
+        })
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <button onclick="ShowPostsOnTable()">Posts</button>
+    <button onclick="ShowUsersOnTable()">Users</button>
+    <div id="div"></div>
+    <table id="Table" border="2px">
+        <thead>
+            <tr>
+                <th id="Name"></th>
+                <th id="Email"></th>
+                <th id="Id"></th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+    <script src="script.js"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//
+fetch('https://jsonplaceholder.typicode.com/posts', {
+    method: 'POST',
+    body: JSON.stringify({
+        title: 'Binya',
+        body: 'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Omnis molestias nulla commodi sit incidunt?    Deleniti tenetur quam odit consequatur architecto quaerat accusantium nemo voluptatem odio explicabo libero, nesciunt quo eaque!',
+        userId: 6,
+    }),
+}).then((response) => response.json())
+    .then((json) => console.log(json));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <button id="a" onclick="addContact()">Add</button>
+    <br>
+    <div id="ContactAdd">
+        <input id="name" type="text" placeholder="Name">
+        <input id="email" type="text" placeholder="Email">
+        <input id="company" type="text" placeholder="Company">
+        <input id="phone" type="text" placeholder="Phone">
+        <p>isFavorite checkbox</p>
+        <input id="checkbox" type="checkbox" placeholder="isFavorite">
+        <input id="id" type="text" placeholder="Id">
+        <button onclick="AddContact()">Add Contact</button>
+    </div>
+    <div id="ContactEdit">
+        <input id="name1" type="text" placeholder="Name">
+        <input id="email" type="text" placeholder="Email">
+        <input id="company1" type="text" placeholder="Company">
+        <input id="phone1" type="text" placeholder="Phone">
+        <p>isFavorite checkbox</p>
+        <input id="checkbox1" type="checkbox" placeholder="isFavorite">
+        <input id="id1" type="text" placeholder="Id">
+        <button onclick="EditContact()">Add Contact</button>
+    </div>
+    <div id="wrapper">
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const wrapper = document.getElementById("wrapper");
+const add = document.getElementById("ContactAdd");
+const checkbox = document.getElementById("checkbox");
+const name = document.getElementById("name");
+const email = document.getElementById("email");
+const company = document.getElementById("company");
+const phone = document.getElementById("phone");
+const id = document.getElementById("id");
+
+const edit = document.getElementById("ContactEdit");
+
+const checkbox1 = document.getElementById("checkbox1");
+const name1 = document.getElementById("name1");
+const email1 = document.getElementById("email1");
+const company1 = document.getElementById("company1");
+const phone1 = document.getElementById("phone1");
+const id1 = document.getElementById("id1");
+
+
+const getAll = () => {
+    fetch('https://6a3699be766b831960f9638e.mockapi.io/contacts')
+        .then(res => res.json())
+        .then(data => {
+            wrapper.innerHTML = '';
+            data.forEach((item) => {
+                wrapper.innerHTML += `<div id="container">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKsAAACUCAMAAADbGilTAAAAaVBMVEX///8AAAD5+fm/v7/8/PyDg4Pv7+/g4ODn5+fOzs7j4+P09PRjY2Nvb2+MjIxXV1c+Pj5GRkbX19c1NTUVFRWYmJhoaGivr6+1tbUqKip4eHjHx8cwMDCoqKhcXFyfn59OTk4eHh4NDQ1QJBl6AAAFsklEQVR4nO1c2baiMBAU2UVQEBTwguL/f+RcZ+ZOqsMaSIJzDvVMkjbpdFcvcbfbsGHDhg0bNmzY8F/AcX3/fr/7vuusLcogvNwO67go0ldaFHEd2jd3bZE6sU+iS2rwSC92sl9bNA5J9WzJ+YNnlawtHuAQXXolfeMr+hRdsKJiUNI3CvsTNGFvNqOSvvEyV5fWKydJ+kborSuqG08W1TDiVe/YTUDSNx7rifoQFNUwss8S9Xy1s0dmh93asZKwWUuQ4pTh/fEep6/WN5G1gqgVL8UpO7Q+8rKa/2wFnb1zIlzMbpPkmGfuS1OzpDuXSvDK+hlgkL3or9JsuoIjPf7h5d0T+brWy2zpvSrHPJJDvVukRca/8MjS9vjVtiIyon0J1YGc6TSTSYzxU5/hMvGy2BMHkZ3NlcoHCK6w6jWYOMpCndV2vdC0nqcvGqDX1WVkUVvvAuN81FhFsnE4wJKh0EjUAj0RGFySLzEX5EIIOfVKLoIF3EmU4YEL+dIRft3TudtKNjbVcbtABU7Cg4FGaHC0+5At5wuPTtjgq3oTi5HrjOFs8Fm9JfCZfxVXgd0OXJ74qYgiZ4vdZgw32XD1nOCxbGPAdykPvCz731rNHIVzWZ6uVE0MLaZw5zmM2WN52pNqb7BnxOU0J5fmsBj8qVxWti/HOQYyYOY5Vi4rM6/hVJZNxperyPr5+7pUX4/6ZLXYWvPsADsX5XYA7Gs6J9fjNvrsK/otkVjrB+C31KdigQ9U+oeLATbm43kW8tcZCscGa0htgoGcobBwKhrigv8p3trdmdUpRI8xYfG6ljh2D/kB0aIK5gfmsAlhMG9gFGJ0G/MupSLpKDCfdRUaCddSUz6L5AlFtA5zoU9FsvGAWNQ4TydbDuZfdSW2SV57MoslZSZ9ZaMc6wVTLwlcSY31AmLSpxp1UhGrNRaQHVzYmNB3s6f1La3dJLR1YLRuyHXF6G0i4Ouxw/wuWbUey9e5U7vfZQZRQ77VXeemBaDf0ubdiuDlDfeleo7dQqvbJc7aG5ZkrT7DVTpeIl4K46uOEmaNrCSqP6TfpbflKQ6jKOppI1qvQ6vdSTQGrV0OFLfXuHgI9WH2AFy+SWgIGiovgwj6+4l5xCs3mx/s6Rt7Kdfs0/Su7W7yIaT1WlrgibdpfnuCVaStRNp0Gc76/ZYXjovVg6PO7qxv5IOKmjbDelxp9LNBn8O6HO1HdctN08xv1cM+9hmJSJv5cq6dAhwr13MwnNk7nns7dn5ba4pikg7Hei77WWlSdm2vFhbrt3UxrIbP1Ll1vEKYU20QRIvmG1d/POUX+C270SjPEZj8kvVUx5m0NFexsLyoZxGWd+O9h9J0MeS0f8MW85gHLuxpFOqsw4kqfojcuaTKTFdA32k951A8j6Y1UkVOYU8NTzhvGa7NfFYTwjjoo6J6bpXaotZLSQiWkCWWBKSUTahwYMTgDKSvxkEb+BU0l5KnOgvbFCxCfqST7wSzPfXSC0EqDoVkLSA24LI8Zjog9Zrc9j8NJIMpwzWSJ1Vy3Rdug5yucLxfhZQZ/wJdo6TWOgsdmETGZcFDPGm1dORBEtufcNpQWgxaKtgA7MkyGnnMyAEzWMraWBciLJnPLcDXvmSl5ZC0yCScWH2UlZsHbZWbQ4eNTeXM6IK2ys2gouOWMzP8esnMGD23nBODLLtsYgy1kViGLYTmn0J2KAdmS/jNUhfyZY9KhgH5DRlnlsmdjgJaTCUoLPY6yo/mAza5hF5IeGjRSBCOB0s5xMtT8xC+qmirA6qxPJQBAj/nDdQYQGGXcy0gAyoyZbAVy2/uwvdaY0gYh1seezM3KCF8bQMC2uPiyZgZkHBR2wAzEy+ejKWGniqSpfCe67J4MsYGlLSAQa2sWMpeLGasJadH/gBoYbOYad3NH/hKqqjJv/m1/0fNhg0bNmzYsGHDhj/4BRgNPjXzG+wPAAAAAElFTkSuQmCC" alt="">
+                <h1 id="name">${item.name}</h1>
+                <h1 id="email">${item.email}</h1>
+                <h1 id="company">${item.company}</h1>
+                <h1 id="phone">${item.phone}</h1>
+                <h1 id="isFavourite">${item.isFavorite}</h1>
+                <h1 id="id">${item.id}</h1> <button onclick="deleteContact(${item.id})" id="Delete">Delete</button> <button onclick="editContact(${item.id})" id="Edit">Edit</button>
+                </div>`
+            })
+        });
+
+}
+
+getAll()
+
+function deleteContact(id) {
+    fetch(`https://6a3699be766b831960f9638e.mockapi.io/contacts/${id}`, {
+        method: 'DELETE'
+    })
+        .then(res => res.json())
+        .then(data => { getAll() });
+
+}
+function addContact() {
+    add.style.display = `inline-block`;
+}
+function AddContact() {
+    const isFavorite = checkbox.checked;
+    wrapper.innerHTML += `
+    <div id="container">
+            <img src="data:image/png;base64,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" alt="">
+            <h1 id="name">${name.value}</h1>
+            <h1 id="email">${email.value}</h1>
+            <h1 id="company">${company.value}</h1>
+            <h1 id="phone">${phone.value}</h1>
+            <h1 id="isFavourite">${isFavorite}</h1>
+            <h1 id="id">${id.value}</h1> <button onclick="deleteContact(${id.value})" id="Delete">Delete</button> <button onclick="editContact()" id="Edit">Edit</button>
+            </div>`
+}
+console.log(edit);
+function EditContact(id) {
+
+    edit.style.display = `inline-block`
+    const isFavorite1 = checkbox.checked;
+    wrapper.innerHTML += `
+    <div id="container">
+            <img src="data:image/png;base64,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" alt="">
+            <h1 id="name">${name1.value}</h1>
+            <h1 id="email">${email1.value}</h1>
+            <h1 id="company">${company1.value}</h1>
+            <h1 id="phone">${phone1.value}</h1>
+            <h1 id="isFavourite">${isFavorite}</h1>
+            <h1 id="id">${id1.value}</h1> <button onclick="deleteContact(${id1.value})" id="Delete">Delete</button> <button onclick="editContact(${id1.value})" id="Edit">Edit</button>
+            </div>`
+}
+
+
+rgb(45, 40, 110)
